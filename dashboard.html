@@ -405,7 +405,7 @@ details.box[open] summary{margin-bottom:10px}
 <body>
 <div class="app">
   <aside class="side">
-    <div class="logo">carrera<span>.</span></div>
+    <div class="logo"><i class="blob" aria-hidden="true"><b></b></i>carrera<span>.</span></div>
     <nav class="navg" aria-label="Secciones">
       <div class="lbl">General</div>
       <a href="#inicio" data-view="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Inicio</a>
@@ -703,7 +703,7 @@ details.box[open] summary{margin-bottom:10px}
    </div>
 
    <div class="view" id="v-oport" hidden style="display:grid;gap:18px">
-    <div><h1>Oportunidades</h1><p class="lead">Más de 280 becas, intercambios, concursos, cursos, posgrados, pasantías y voluntariados, en todos los idiomas. Los trabajos están en su propia pestaña. Tocá ♥ para guardar y ✕ para descartar. <b>Para vos</b> junta lo que podés pedir ya o en 2027 con tu perfil de hoy. Revisado el 10/12/2026; todas las mañanas te llega lo nuevo en un chat aparte.</p></div>
+    <div><h1>Oportunidades</h1><p class="lead">Más de 280 becas, intercambios, concursos, cursos, posgrados, pasantías y voluntariados, en todos los idiomas. Los trabajos están en su propia pestaña. Marcá cada una como <b>Ya apliqué</b>, <b>En proceso</b>, <b>Está cerrada</b> o <b>Fijarme después</b>; las cerradas salen de las listas y quedan en su pestaña. <b>Para vos</b> junta lo que podés pedir ya o en 2027 con tu perfil de hoy. Revisado el 10/12/2026; todas las mañanas te llega lo nuevo en un chat aparte.</p></div>
     <div class="opbar"><input id="opQ" type="search" placeholder="Buscar: animación, Japón, gratis…" aria-label="Buscar oportunidades"><button class="drop" id="opMode">Modo match</button><span class="drop" id="opSaved" style="background:var(--pink);color:#121212"></span></div>
     <div class="tabs2" id="opCats" role="group" aria-label="Categorías"></div>
     <div class="opf" id="opF">
@@ -1430,6 +1430,40 @@ render();resetForm();renderTasks();renderComp();setView(VIEWS.includes(location.
 #wkBig .e b{font-size:13.5px;margin-bottom:2px}
 #wkBig .hrs span{font-size:11.5px}
 @media (max-width:820px){.paths,.pmg{grid-template-columns:1fr}.tlx div{grid-template-columns:1fr;gap:2px}}
+
+/* ===== Tema lila (estilo planner) ===== */
+:root:not([data-theme="dark"]){--bg:#f1ecfb;--panel:#ffffff;--ink:#2e2542;--muted:#8b82a3;--line:#e7e0f4;--chip:#f4effc;--pink:#f7bddb;--pink-d:#e486b8;--blue:#cfcaf6;--blue-d:#9b92e6;--yellow:#fbe5ad;--yellow-d:#e8c25e;--green:#cfe8cf;--green-d:#7fb07f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1726;--panel:#241f33;--ink:#f1ecfb;--muted:#a59dbd;--line:#352e4a;--chip:#2d2740}}
+:root:not([data-theme="dark"]) body{background:linear-gradient(160deg,#f5effe 0%,#fbeef7 45%,#eef0fd 100%) fixed}
+.side{background:rgba(255,255,255,.72);color:var(--ink);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(120,90,170,.10);border:1px solid rgba(255,255,255,.8)}
+.navg .lbl,.side .route .lbl,.side .reset{color:var(--muted)}
+.navg a{color:var(--ink);border-radius:12px}
+.navg a:hover{background:var(--chip)}
+.navg a.act{background:linear-gradient(90deg,#efe6fd,#fbe3f0);color:#5b3f8f;box-shadow:none;font-weight:600}
+.seg{background:var(--chip)}.seg button{color:var(--muted)}.seg button[aria-pressed="true"]{background:var(--pink);color:#2e2542}
+.side .reset:hover{color:var(--ink)}
+@media (max-width:820px){.side .navg a{background:var(--chip)}.side .navg a.act{background:var(--pink);color:#2e2542}}
+[data-theme="dark"] .side{background:rgba(36,31,51,.8);border-color:#352e4a}
+.logo{display:flex;align-items:center;gap:10px;color:#5b3f8f}
+[data-theme="dark"] .logo{color:var(--ink)}
+.blob{width:38px;height:38px;border-radius:50%;flex:none;position:relative;background:radial-gradient(circle at 35% 30%,#ffd3ea,#f59fcc 60%,#ec84bd);box-shadow:0 0 0 3px #fde3f1,0 4px 12px rgba(236,132,189,.35)}
+.blob b::before{content:"";position:absolute;left:12px;top:15px;width:5px;height:5px;border-radius:50%;background:#fff}
+.blob b::after{content:"";position:absolute;left:21px;top:17px;width:8px;height:2.5px;border-radius:2px;background:#fff}
+.op,.mcard,.task,.box2,.mbox,details.box,.cron,.fins,.how{box-shadow:0 6px 20px rgba(120,90,170,.07);border-radius:20px}
+.op .why{background:var(--chip)}
+#opCats button{border-radius:14px 14px 10px 10px;background:var(--panel);border:1px solid var(--line);padding:9px 14px;position:relative}
+#opCats button[aria-pressed="true"]{background:linear-gradient(180deg,#f7d5ea,#e9ddfc);border-color:transparent;color:#2e2542;font-weight:600}
+.op .ft{flex-wrap:wrap;row-gap:10px}
+.aps{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.apb{font-size:12.5px;padding:7px 11px;border-radius:999px;background:var(--chip);border:1px solid var(--line);color:var(--ink);min-height:34px}
+.apb:hover{border-color:var(--blue-d)}
+.apb[aria-pressed="true"][data-k="ap"]{background:#cdebcf;border-color:#8cc490;color:#24452a;font-weight:600}
+.apb[aria-pressed="true"][data-k="pr"]{background:#fde7b0;border-color:#e8c25e;color:#5a4410;font-weight:600}
+.apb[aria-pressed="true"][data-k="ce"]{background:#e3dfea;border-color:#b9b1c9;color:#4a435a;font-weight:600}
+.apb[aria-pressed="true"][data-k="fd"]{background:#ddd8fb;border-color:#9b92e6;color:#352a7a;font-weight:600}
+.op.st-ap{border-color:#8cc490}.op.st-pr{border-color:#e8c25e}.op.st-fd{border-color:#9b92e6}.op.st-ce{opacity:.7}
+.op.sv{box-shadow:0 6px 20px rgba(120,90,170,.07)}
+.mcard .aps{justify-content:center}
 </style>
 <script>
 (function(){
@@ -1964,11 +1998,15 @@ document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset)return
   else if(t.dataset.rtu){rtS[t.dataset.rtu]=Object.assign(rtS[t.dataset.rtu]||{},{u:t.value});rtSave();}});
 const TN={beca:"Beca",intercambio:"Intercambio",concurso:"Concurso",curso:"Curso con cupo",diplo:"Diplomatura",async:"Asincrónico con certificado",posgrado:"Posgrado",trabajo:"Trabajo remoto",volunt:"Voluntariado o pasantía",lider:"Liderazgo juvenil"};
 const TC={beca:"var(--pink)",intercambio:"var(--blue)",concurso:"var(--yellow)",curso:"var(--green)",diplo:"var(--blue)",async:"var(--green)",posgrado:"var(--pink)",trabajo:"var(--yellow)",volunt:"var(--blue)",lider:"var(--green)"};
-const CATS=[["top","🏆 Top 30"],["para","⭐ Para vos"],["reto","🎯 Reto 50 certificados"],["prox","📅 Próximas"],["all","Todas"],["sv","♥ Guardadas"],["lider","Liderazgo juvenil"],["verif","⚠️ A verificar"],["beca","Becas"],["intercambio","Intercambio"],["concurso","Concursos"],["curso","Cursos con cupo"],["diplo","Diplomaturas"],["async","Asincrónicos con certificado"],["posgrado","Posgrado"],["volunt","Voluntariado y pasantías"],["dx","✕ Descartadas"]];
+const CATS=[["top","🏆 Top 30"],["para","⭐ Para vos"],["reto","🎯 Reto 50 certificados"],["prox","📅 Próximas"],["all","Todas"],["m_ap","✅ Ya apliqué"],["m_pr","⏳ En proceso"],["m_fd","🔖 Fijarme después"],["lider","Liderazgo juvenil"],["verif","⚠️ A verificar"],["beca","Becas"],["intercambio","Intercambio"],["concurso","Concursos"],["curso","Cursos con cupo"],["diplo","Diplomaturas"],["async","Asincrónicos con certificado"],["posgrado","Posgrado"],["volunt","Voluntariado y pasantías"],["m_ce","🔒 Cerradas"]];
 const ST2=["Me interesa","Preparando","Postulé","Quedé 🎉","No quedé"];
 const IG=["rauenciencia","beca_lab","ana.cosmica","becasinternacionales","concora_mx","globaleducamas","becaslatinos","easy.becas","grupoismc","juanespinal18","lonabecas","mardebecas","becas_hn","flavs.edison","quierobecas"];
 const WEB=[["Becas para Migajear","https://rauenciencia.com"],["Kipu Becas (nota)","https://peru21.pe/noticias/kipubecas/"],["becas.com","https://www.becas.com"],["Santander Open Academy","https://www.santanderopenacademy.com"],["Catálogo Erasmus Mundus","https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"],["Cancillería · becas","https://www.cancilleria.gob.ar/es/iniciativas/cooperacion-argentina/becas"],["Opportunities for Youth","https://opportunitiesforyouth.org"],["ScholarshipSet · Argentina","https://www.scholarshipset.com/scholarships-for/argentina/abroad/1"],["Graphic Competitions","https://graphiccompetitions.com"]];
-let os=Object.assign({sv:{},dx:{},st:{}},load(OK,{}));const saveO=()=>store(OK,os);
+const AP=[["ap","✅ Ya apliqué"],["pr","⏳ En proceso"],["ce","🔒 Está cerrada"],["fd","🔖 Fijarme después"]];
+let os=Object.assign({sv:{},dx:{},st:{}},load(OK,{}));
+if(!os.ap){os.ap={};Object.keys(os.sv||{}).forEach(k=>{const v=(os.st||{})[k]||"";os.ap[k]=/Postul|Qued/.test(v)?"ap":v==="Preparando"?"pr":"fd";});Object.keys(os.dx||{}).forEach(k=>{os.ap[k]="ce";});}
+function syncO(){os.sv={};os.dx={};for(const k in os.ap){if(os.ap[k]==="ce")os.dx[k]=1;else os.sv[k]=1;}}
+syncO();const saveO=()=>{syncO();store(OK,os);};
 let cat="top",q="",match=false;
 const closed=o=>!!o.c&&new Date(o.c+"T23:59:00")<new Date();
 function dleft(o){if(!o.c)return[o.ct||"",/siempre/i.test(o.ct||"")?"ok":"off"];const d=Math.ceil((new Date(o.c+"T23:59:00")-new Date())/864e5);
@@ -2030,20 +2068,21 @@ function prepHTML(){const L=id=>OPS.find(o=>o.id===id);const lk=o=>`<a href="${o
   const fu=OPS.filter(fut),np=fu.filter(o=>o.t!=="posgrado"),pg=fu.filter(o=>o.t==="posgrado");
   h+=`<section><h3>E · Para más adelante</h3><p class="lead2">Hoy no podés postularte porque te falta un requisito concreto. No aparecen en las otras pestañas.</p>`+np.map(o=>`<div class="prow"><div><b>${esc(o.n)}</b><small>${esc(o.o)}</small></div><div><b>Te falta:</b> ${esc(futMsg(o))}</div><a href="${o.l}" target="_blank" rel="noopener">Fuente ↗</a></div>`).join("")+`<details><summary>Posgrados para 2029–2030 (${pg.length}): te falta el título de grado</summary><ul>${pg.map(o=>`<li>${lk(o)}: ${esc(o.ct||"")}</li>`).join("")}</ul></details></section></div>`;
   return h;}
-function pick(k){return OPS.filter(o=>{if(k==="reto")return o.t==="async"&&!os.dx[o.id];if(o.t==="trabajo")return false;if(k==="dx")return !!os.dx[o.id];if(os.dx[o.id])return false;const m=meta(o);if(k==="all"||k==="top")return true;if(k==="sv")return !!os.sv[o.id];if(k==="para")return m.score>=68&&!closed(o);if(k==="prox")return m.est!=="Abierta";if(k==="verif")return m.conf==="C";return o.t===k;});}
+function pick(k){return OPS.filter(o=>{if(k==="reto")return o.t==="async"&&!os.dx[o.id];if(o.t==="trabajo")return false;if(k.startsWith("m_"))return os.ap[o.id]===k.slice(2);if(os.dx[o.id])return false;const m=meta(o);if(k==="all"||k==="top")return true;if(k==="sv")return !!os.sv[o.id];if(k==="para")return m.score>=68&&!closed(o);if(k==="prox")return m.est!=="Abierta";if(k==="verif")return m.conf==="C";return o.t===k;});}
 function sorted(a){if(F.ord==="fin"){const pf=o=>/Financiada|Remunerada/.test(meta(o).fin)?1:0;return a.slice().sort((x,y)=>pf(y)-pf(x)||meta(y).score-meta(x).score);}if(cat==="top"||F.ord==="score")return a.slice().sort((x,y)=>meta(y).score-meta(x).score);const key=o=>closed(o)?3e15:o.c?new Date(o.c).getTime():2e15;return a.slice().sort((x,y)=>key(x)-key(y)||meta(y).score-meta(x).score);}
 const stars=f=>"★".repeat(f)+"☆".repeat(3-f);
 function gcal(o){const d=new Date(o.c+"T12:00:00"),e=new Date(d);e.setDate(e.getDate()+1);const f=x=>x.getFullYear()+String(x.getMonth()+1).padStart(2,"0")+String(x.getDate()).padStart(2,"0");return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Cierra: "+o.n)+"&dates="+f(d)+"/"+f(e)+"&details="+encodeURIComponent(o.l);}
 function card(o){const[dt,dc]=dleft(o);const sv=!!os.sv[o.id],dx=!!os.dx[o.id];
-  return `<article class="op${sv?" sv":""}"><div class="hd"><span class="tp" style="background:${TC[o.t]}">${TN[o.t]}</span><span class="dl ${dc}">${cierreLbl(o)}</span></div><h4>${esc(o.n)}</h4><div class="mt">${esc(o.o)} · ${esc(o.lg)}</div>${chips(o)}${o.t==="trabajo"?jline(o):""}<div class="why"><b>${stars(o.f)}</b> ${esc(o.w)}</div>${o.r?`<div class="mt"><b>Requisitos:</b> ${esc(o.r)}</div>`:""}<div class="ft"><span style="display:flex;gap:12px;flex-wrap:wrap"><a href="${o.l}" target="_blank" rel="noopener">Ver convocatoria ↗</a>${o.c&&!closed(o)?`<a href="${gcal(o)}" target="_blank" rel="noopener">+ Calendario</a>`:""}</span><div style="display:flex;gap:6px;align-items:center">${sv?`<select data-st="${o.id}" aria-label="Estado de ${esc(o.n)}">${ST2.map(s=>`<option${(os.st[o.id]||ST2[0])===s?" selected":""}>${s}</option>`).join("")}</select>`:""}<button class="hb" data-dx="${o.id}" aria-label="${dx?"Recuperar":"Descartar"} ${esc(o.n)}">${dx?"↺":"✕"}</button><button class="hb hv" data-sv="${o.id}" aria-pressed="${sv}" aria-label="Guardar ${esc(o.n)}">♥</button></div></div></article>`;}
-function mcard(o){const[dt,dc]=dleft(o);return `<div class="mcard"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="tp" style="background:#fff">${TN[o.t]}</span><span class="dl ${dc}">${esc(dt)}</span></div><h3>${esc(o.n)}</h3><div style="font-size:13px">${esc(o.o)} · ${esc(o.lg)}</div><div class="why"><b>${stars(o.f)}</b> ${esc(o.w)}</div>${o.r?`<div style="font-size:13px"><b>Requisitos:</b> ${esc(o.r)}</div>`:""}<a href="${o.l}" target="_blank" rel="noopener" style="color:#121212;font-weight:600">Ver convocatoria ↗</a><div class="mbtns"><button data-dx="${o.id}" aria-label="Descartar">✕</button><button data-sv="${o.id}" aria-label="Guardar" style="background:#fff;color:#e2483d">♥</button></div></div>`;}
+  return `<article class="op${sv?" sv":""}${os.ap[o.id]?" st-"+os.ap[o.id]:""}"><div class="hd"><span class="tp" style="background:${TC[o.t]}">${TN[o.t]}</span><span class="dl ${dc}">${cierreLbl(o)}</span></div><h4>${esc(o.n)}</h4><div class="mt">${esc(o.o)} · ${esc(o.lg)}</div>${chips(o)}${o.t==="trabajo"?jline(o):""}<div class="why"><b>${stars(o.f)}</b> ${esc(o.w)}</div>${o.r?`<div class="mt"><b>Requisitos:</b> ${esc(o.r)}</div>`:""}<div class="ft"><span style="display:flex;gap:12px;flex-wrap:wrap"><a href="${o.l}" target="_blank" rel="noopener">Ver convocatoria ↗</a>${o.c&&!closed(o)?`<a href="${gcal(o)}" target="_blank" rel="noopener">+ Calendario</a>`:""}</span>${apBtns(o)}</div></article>`;}
+function apBtns(o){return `<div class="aps" role="group" aria-label="Estado de ${esc(o.n)}">${AP.map(([k,l])=>`<button class="apb" data-ap="${o.id}" data-k="${k}" aria-pressed="${os.ap[o.id]===k}">${l}</button>`).join("")}</div>`;}
+function mcard(o){const[dt,dc]=dleft(o);return `<div class="mcard"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="tp" style="background:#fff">${TN[o.t]}</span><span class="dl ${dc}">${esc(dt)}</span></div><h3>${esc(o.n)}</h3><div style="font-size:13px">${esc(o.o)} · ${esc(o.lg)}</div><div class="why"><b>${stars(o.f)}</b> ${esc(o.w)}</div>${o.r?`<div style="font-size:13px"><b>Requisitos:</b> ${esc(o.r)}</div>`:""}<a href="${o.l}" target="_blank" rel="noopener" style="color:#121212;font-weight:600">Ver convocatoria ↗</a>${apBtns(o)}</div>`;}
 window.renderOp=function(){
-  document.getElementById("opCats").innerHTML=CATS.map(([k,l])=>{const n=pick(k).length;return (k==="dx"&&!n)?"":`<button data-cat="${k}" aria-pressed="${cat===k}">${l} <span style="opacity:.6">${n}</span></button>`;}).join("");
+  document.getElementById("opCats").innerHTML=CATS.map(([k,l])=>{const n=pick(k).length;return (k.startsWith("m_")&&!n)?"":`<button data-cat="${k}" aria-pressed="${cat===k}">${l} <span style="opacity:.6">${n}</span></button>`;}).join("");
   let a=applyF(sorted(pick(cat)));if(cat==="top")a=a.slice(0,30);if(q){const nq=norm(q);a=a.filter(o=>norm(o.n+" "+o.o+" "+o.w+" "+TN[o.t]+" "+o.lg).includes(nq));}
-  document.getElementById("opSaved").textContent=`♥ ${Object.keys(os.sv).filter(k=>os.sv[k]).length} guardadas`;
+  {const cn=k=>Object.values(os.ap).filter(v=>v===k).length;document.getElementById("opSaved").textContent=`✅ ${cn("ap")} · ⏳ ${cn("pr")} · 🔖 ${cn("fd")}`;}
   document.getElementById("opMode").textContent=match?"Ver lista":"Modo match";
   const mEl=document.getElementById("opMatch"),lEl=document.getElementById("opList");
-  if(match){const nx=a.find(o=>!os.sv[o.id]);mEl.hidden=false;lEl.hidden=true;mEl.innerHTML=nx?mcard(nx):`<div class="empty2">Ya viste todo en esta categoría. Mirá tus guardadas.</div>`;}
+  if(match){const nx=a.find(o=>!os.ap[o.id]);mEl.hidden=false;lEl.hidden=true;mEl.innerHTML=nx?mcard(nx):`<div class="empty2">Ya viste todo en esta categoría. Mirá tus guardadas.</div>`;}
   else{mEl.hidden=true;lEl.hidden=false;
     if(cat==="reto")lEl.innerHTML=retoHTML();
     else if(false){const T=[["Mejores coincidencias","Elegibilidad confirmada en fuente oficial o institucional y mucho encaje con tu perfil.",o=>ps(o)>=75&&meta(o).conf!=="C"],["Posibilidades fuertes","Encajan bien, pero falta confirmar algún requisito.",o=>ps(o)>=65],["Vale explorar","Valen la pena, pero piden más preparación.",()=>true]];const used=new Set();const b=a.slice().sort((x,y)=>ps(y)-ps(x));
@@ -2053,6 +2092,7 @@ window.renderOp=function(){
 };
 document.addEventListener("click",e=>{
   const c=e.target.closest("#opCats [data-cat]");if(c){cat=c.dataset.cat;renderOp();return;}
+  const ap=e.target.closest("[data-ap]");if(ap){const id=ap.dataset.ap,k=ap.dataset.k;if(os.ap[id]===k)delete os.ap[id];else{os.ap[id]=k;tst(AP.find(x=>x[0]===k)[1]);}saveO();renderOp();try{if(window.renderJob)renderJob();}catch(_){}return;}
   const s=e.target.closest("[data-sv]");if(s){const id=s.dataset.sv;os.sv[id]=!os.sv[id];if(!os.sv[id])delete os.sv[id];else{delete os.dx[id];tst("Guardada ♥");}saveO();renderOp();return;}
   const d=e.target.closest("[data-dx]");if(d){const id=d.dataset.dx;if(os.dx[id])delete os.dx[id];else{os.dx[id]=1;delete os.sv[id];}saveO();renderOp();return;}
   if(e.target.closest("#opMode")){match=!match;renderOp();}
