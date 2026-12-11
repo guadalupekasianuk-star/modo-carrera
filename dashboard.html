@@ -888,7 +888,7 @@ function events(plan,lv){const evs=[],off=[];lv.items.forEach(([c])=>{const s=S[
   const x=o[(plan.com||{})[c]||0];evs.push({c,day:x[0],a:toMin(x[1]),b:toMin(x[2]),t1:x[1],t2:x[2],who:x[3]});});
   evs.forEach(e=>e.clash=evs.some(f=>f!==e&&f.day===e.day&&f.a<e.b&&e.a<f.b));return{evs,off};}
 
-function render(){
+function render(){setTimeout(()=>{try{if(window.renderProm)renderProm();}catch(e){}},0);
   const plan=D.planes[state.route], lvs=levels(plan);
   if(state.lv>=lvs.length)state.lv=0;
   const lv=lvs[state.lv];
@@ -1145,8 +1145,8 @@ function confetti(){burst();if(matchMedia("(prefers-reduced-motion: reduce)").ma
 
 document.addEventListener("click",e=>{
   const c=e.target.closest("[data-c]"),f=e.target.closest("[data-fin]"),l=e.target.closest("[data-lv]"),d=e.target.closest("[data-day]"),y=e.target.closest("[data-year]");
-  if(c){const k=c.dataset.c;state.st[k]=(state.st[k]+1)%4;save();render();const nb=document.querySelector(`[data-c="${k}"]`);if(nb)nb.focus();if(state.st[k]===3){toast(`${S[k].n}: ¡aprobada!`);confetti();}}
-  if(f){const k=f.dataset.fin;state.st[k]=state.st[k]===3?2:3;save();render();const nb=document.querySelector(`[data-fin="${k}"]`);if(nb)nb.focus();if(state.st[k]===3){toast(`Final aprobado: ${S[k].n}`);confetti();}}
+  if(c){const k=c.dataset.c;state.st[k]=(state.st[k]+1)%4;save();render();const nb=document.querySelector(`[data-c="${k}"]`);if(nb)nb.focus();if(state.st[k]===3){toast(`${S[k].n}: ¡aprobada!`);confetti();if(window.askNota)askNota(k);}else if(window.dropNota)dropNota(k);}
+  if(f){const k=f.dataset.fin;state.st[k]=state.st[k]===3?2:3;save();render();const nb=document.querySelector(`[data-fin="${k}"]`);if(nb)nb.focus();if(state.st[k]===3){toast(`Final aprobado: ${S[k].n}`);confetti();if(window.askNota)askNota(k);}else if(window.dropNota)dropNota(k);}
   if(l){state.lv=+l.dataset.lv;render();}
   if(d){state.day=+d.dataset.day;render();}
   if(y){const lvs=levels(D.planes[state.route]);state.lv=lvs.findIndex(x=>x.a===+y.dataset.year);render();}
@@ -1498,17 +1498,19 @@ function suggest(open,need){const n=open.length;if(!n)return{};const cl=v=>Math.
   while(rem<0&&g++<400){for(const i of ord.slice().reverse()){if(rem>=0)break;if(fl[i]>4){fl[i]--;rem++;}}}
   const o={};open.forEach((c,i)=>o[c]=fl[i]);return o;}
 function lbl(R){return R<=0?["Ya la tenés","ok"]:R<=8.5?["Alcanzable","ok"]:R<=9.3?["Exigente","soon"]:R<=10?["Muy difícil: casi todo 9 y 10","hot"]:["No da con las materias que quedan","hot"];}
+window.askNota=function(k){if(PDF[k]!=null||has(k)||!pend(4).includes(k))return;setTimeout(()=>{const v=prompt(`Aprobaste ${S[k].n}. ¿Con qué nota? (si no la sabés, dejalo vacío y cargala después en Promedio)`);if(!v)return;const n=parseFloat(String(v).replace(",","."));if(isNaN(n)||n<4||n>10){tst("Nota no válida: cargala en Promedio");return;}ps.mine[k]=n;saveP();renderProm();tst("Promedio actualizado");},350);};
+window.dropNota=function(k){if(has(k)){delete ps.mine[k];saveP();}};
 window.renderProm=function(){
-  const mine=pend(4).filter(has).map(c=>+ps.mine[c]);const all=Object.values(PDF).concat(mine);const ap=apls();
-  const avg=sum(all)/all.length,avgA=(sum(all)+sum(ap))/(all.length+ap.length);
-  document.getElementById("pmStats").innerHTML=`<article class="ccard" style="background:var(--yellow)"><h3>Tu promedio hoy</h3><div class="big">${nf(avg)}</div><p>Sin aplazos · ${all.length} materias aprobadas.</p></article><article class="ccard" style="background:var(--pink)"><h3>Con aplazos</h3><div class="big">${nf(avgA)}</div><p>Cuenta ${ap.length===1?"el 3 de Proyectual 2":ap.length+" aplazos"}. Fulbright y muchas becas piden <b>7 como mínimo</b> contando aplazos.</p></article>`;
+  const mine=pend(4).filter(has).map(c=>+ps.mine[c]);const sinN=pend(4).filter(c=>state.st[c]===3&&!has(c));const all=Object.values(PDF).concat(mine);const ap=apls();
+  const avg=sum(all)/all.length,avgA=(sum(all)+sum(ap))/(all.length+ap.length);window.PM_AVGA=nf(avgA);
+  document.getElementById("pmStats").innerHTML=`<article class="ccard" style="background:var(--yellow)"><h3>Tu promedio hoy</h3><div class="big">${nf(avg)}</div><p>Sin aplazos · ${all.length+sinN.length} materias aprobadas${sinN.length?` · <b>${sinN.length} sin nota cargada:</b> escribila abajo para que cuente`:""}.</p></article><article class="ccard" style="background:var(--pink)"><h3>Con aplazos</h3><div class="big">${nf(avgA)}</div><p>Cuenta ${ap.length===1?"el 3 de Proyectual 2":ap.length+" aplazos"}. Fulbright y muchas becas piden <b>7 como mínimo</b> contando aplazos.</p></article>`;
   document.querySelectorAll("#pmMeta [data-m]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.m===ps.meta));
   document.querySelectorAll("#pmHor [data-h]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.h===ps.hor));
   document.getElementById("pmApl").checked=ps.apl;document.getElementById("pmTic").checked=ps.tic;
   const r=calc(ps.meta,ps.hor),sg=r.R<=10?suggest(r.open,r.need):Object.fromEntries(r.open.map(c=>[c,10]));const[L,cls]=lbl(r.R);
   document.getElementById("pmRes").innerHTML=`<div class="banner"><span>Para terminar ${ps.hor===3?"3.er":"4.º"} año con <b>${ps.meta}</b> necesitás promediar <b>${r.open.length?nf(r.R):"—"}</b> en las ${r.open.length} materias que te faltan.</span><span class="dl ${cls}">${L}</span></div>`;
   document.getElementById("pmList").innerHTML=`<div class="pmh"><span>Materia</span><span style="text-align:center">Meta</span><span style="text-align:center">Mi nota</span></div>`+pend(ps.hor).map(c=>{const s=S[c];const g=has(c)?`<div class="goal na">rendida</div>`:`<div class="goal ${sg[c]>=10?"g10":sg[c]<=8?"gok":""}">${sg[c]}</div>`;
-    return `<div class="pmrow"><div><b>${esc(s.n)}</b><small>${s.y}.º año${c==="211"?" · ya tiene un 3":""}</small></div>${g}<input inputmode="decimal" data-pm="${c}" value="${has(c)?ps.mine[c]:""}" placeholder="–" aria-label="Mi nota en ${esc(s.n)}"></div>`;}).join("");
+    return `<div class="pmrow"><div><b>${esc(s.n)}</b><small>${s.y}.º año${c==="211"?" · ya tiene un 3":""}${sinN.includes(c)?' · <b style="color:var(--pink-d)">aprobada: falta la nota</b>':""}</small></div>${g}<input inputmode="decimal" data-pm="${c}" value="${has(c)?ps.mine[c]:""}" placeholder="–" aria-label="Mi nota en ${esc(s.n)}"></div>`;}).join("");
   document.getElementById("pmGrid").innerHTML=[[8,3],[9,3],[8,4],[9,4]].map(([m,h])=>{const q=calc(m,h);const[l]=lbl(q.R);return `<div><small>${m} al terminar ${h===3?"3.er":"4.º"} año</small><b>${q.open.length?nf(q.R):"✓"}</b><small>${l}</small></div>`;}).join("");
 };
 document.addEventListener("click",e=>{const m=e.target.closest("#pmMeta [data-m]"),h=e.target.closest("#pmHor [data-h]");if(m){ps.meta=+m.dataset.m;saveP();renderProm();}if(h){ps.hor=+h.dataset.h;saveP();renderProm();}});
@@ -1517,12 +1519,13 @@ document.addEventListener("change",e=>{const t=e.target;
   if(t.id==="pmTic"){ps.tic=t.checked;saveP();renderProm();}
   if(t.dataset&&t.dataset.pm){const c=t.dataset.pm,raw=String(t.value).trim().replace(",",".");
     if(raw===""){delete ps.mine[c];}else{const v=parseFloat(raw);if(isNaN(v)||v<1||v>10){tst("Escribí una nota del 1 al 10");t.value="";return;}
-      if(v<4){ps.xapl=(ps.xapl||[]).concat([v]);delete ps.mine[c];tst("Lo sumé como aplazo. La materia sigue pendiente.");}else ps.mine[c]=v;}
+      if(v<4){ps.xapl=(ps.xapl||[]).concat([v]);delete ps.mine[c];tst("Lo sumé como aplazo. La materia sigue pendiente.");}else{ps.mine[c]=v;if(state.st[c]!==3){state.st[c]=3;save();render();}}}
     saveP();renderProm();}
   if(t.dataset&&t.dataset.st){os.st[t.dataset.st]=t.value;saveO();}
   if(t.dataset&&t.dataset.ck){cs[t.dataset.ck]=t.checked;store(RK,cs);t.closest(".ck").classList.toggle("on",t.checked);}
 });
 
+try{renderProm();}catch(e){}
 /* ===== Oportunidades ===== */
 const OPS=[
 {id:"ifsa",t:"concurso",n:"iF Design Student Award 2027",o:"iF Design · Alemania (premiación en Nueva York)",c:"2027-02-03",f:3,w:"Es gratis y podés mandar un proyecto que ya tengas. Reparte 50.000 € entre los ganadores y suma mucho al portfolio.",r:"Estudiante o recién recibida. Un concepto que aporte a los ODS 1 a 15. En inglés.",l:"https://ifdesign.com/es/if-design-student-award",lg:"EN"},
@@ -2074,9 +2077,9 @@ function sorted(a){if(F.ord==="fin"){const pf=o=>/Financiada|Remunerada/.test(me
 const stars=f=>"★".repeat(f)+"☆".repeat(3-f);
 function gcal(o){const d=new Date(o.c+"T12:00:00"),e=new Date(d);e.setDate(e.getDate()+1);const f=x=>x.getFullYear()+String(x.getMonth()+1).padStart(2,"0")+String(x.getDate()).padStart(2,"0");return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Cierra: "+o.n)+"&dates="+f(d)+"/"+f(e)+"&details="+encodeURIComponent(o.l);}
 function card(o){const[dt,dc]=dleft(o);const sv=!!os.sv[o.id],dx=!!os.dx[o.id];
-  return `<article class="op${sv?" sv":""}${os.ap[o.id]?" st-"+os.ap[o.id]:""}"><div class="hd"><span class="tp" style="background:${TC[o.t]}">${TN[o.t]}</span><span class="dl ${dc}">${cierreLbl(o)}</span></div><h4>${esc(o.n)}</h4><div class="mt">${esc(o.o)} · ${esc(o.lg)}</div>${chips(o)}${o.t==="trabajo"?jline(o):""}<div class="why"><b>${stars(o.f)}</b> ${esc(o.w)}</div>${o.r?`<div class="mt"><b>Requisitos:</b> ${esc(o.r)}</div>`:""}<div class="ft"><span style="display:flex;gap:12px;flex-wrap:wrap"><a href="${o.l}" target="_blank" rel="noopener">Ver convocatoria ↗</a>${o.c&&!closed(o)?`<a href="${gcal(o)}" target="_blank" rel="noopener">+ Calendario</a>`:""}</span>${apBtns(o)}</div></article>`;}
+  return `<article class="op${sv?" sv":""}${os.ap[o.id]?" st-"+os.ap[o.id]:""}"><div class="hd"><span class="tp" style="background:${TC[o.t]}">${TN[o.t]}</span><span class="dl ${dc}">${cierreLbl(o)}</span></div><h4>${esc(o.n)}</h4><div class="mt">${esc(o.o)} · ${esc(o.lg)}</div>${chips(o)}${o.t==="trabajo"?jline(o):""}<div class="why"><b>${stars(o.f)}</b> ${esc(o.w.replace("7,08",window.PM_AVGA||"7,08"))}</div>${o.r?`<div class="mt"><b>Requisitos:</b> ${esc(o.r)}</div>`:""}<div class="ft"><span style="display:flex;gap:12px;flex-wrap:wrap"><a href="${o.l}" target="_blank" rel="noopener">Ver convocatoria ↗</a>${o.c&&!closed(o)?`<a href="${gcal(o)}" target="_blank" rel="noopener">+ Calendario</a>`:""}</span>${apBtns(o)}</div></article>`;}
 function apBtns(o){return `<div class="aps" role="group" aria-label="Estado de ${esc(o.n)}">${AP.map(([k,l])=>`<button class="apb" data-ap="${o.id}" data-k="${k}" aria-pressed="${os.ap[o.id]===k}">${l}</button>`).join("")}</div>`;}
-function mcard(o){const[dt,dc]=dleft(o);return `<div class="mcard"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="tp" style="background:#fff">${TN[o.t]}</span><span class="dl ${dc}">${esc(dt)}</span></div><h3>${esc(o.n)}</h3><div style="font-size:13px">${esc(o.o)} · ${esc(o.lg)}</div><div class="why"><b>${stars(o.f)}</b> ${esc(o.w)}</div>${o.r?`<div style="font-size:13px"><b>Requisitos:</b> ${esc(o.r)}</div>`:""}<a href="${o.l}" target="_blank" rel="noopener" style="color:#121212;font-weight:600">Ver convocatoria ↗</a>${apBtns(o)}</div>`;}
+function mcard(o){const[dt,dc]=dleft(o);return `<div class="mcard"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="tp" style="background:#fff">${TN[o.t]}</span><span class="dl ${dc}">${esc(dt)}</span></div><h3>${esc(o.n)}</h3><div style="font-size:13px">${esc(o.o)} · ${esc(o.lg)}</div><div class="why"><b>${stars(o.f)}</b> ${esc(o.w.replace("7,08",window.PM_AVGA||"7,08"))}</div>${o.r?`<div style="font-size:13px"><b>Requisitos:</b> ${esc(o.r)}</div>`:""}<a href="${o.l}" target="_blank" rel="noopener" style="color:#121212;font-weight:600">Ver convocatoria ↗</a>${apBtns(o)}</div>`;}
 window.renderOp=function(){
   document.getElementById("opCats").innerHTML=CATS.map(([k,l])=>{const n=pick(k).length;return (k.startsWith("m_")&&!n)?"":`<button data-cat="${k}" aria-pressed="${cat===k}">${l} <span style="opacity:.6">${n}</span></button>`;}).join("");
   let a=applyF(sorted(pick(cat)));if(cat==="top")a=a.slice(0,30);if(q){const nq=norm(q);a=a.filter(o=>norm(o.n+" "+o.o+" "+o.w+" "+TN[o.t]+" "+o.lg).includes(nq));}
@@ -2128,7 +2131,7 @@ const LATER=[["Ago–sep 2027","Postulás a SUSI."],["Oct–dic 2027","Vuelven S
 const EUSA=[["Los 5 pasos","1) Investigá opciones. 2) Buscá cómo financiarlo. 3) Completá la postulación. 4) Tramitá la visa de estudiante. 5) Prepará el viaje. EducationUSA Argentina da un webinar «5 Steps» casi todos los meses."],["Posgrado (2030)","Título de grado de 4 años, TOEFL o IELTS (Fulbright pide 95 o 7), Statement of Purpose, CV, 2 o 3 cartas de recomendación y portfolio. El GRE lo piden pocos programas de diseño. Se postula casi un año antes: los cierres suelen ser entre diciembre y enero para empezar en agosto."],["Intercambio o programa corto","SUSI y el intercambio Fulbright para universitarios piden buen inglés, promedio, carta de motivación y aval de la universidad. Las actividades extracurriculares pesan mucho: tienen un video sobre cómo describirlas."],["Cómo se paga","Becas de las universidades (en posgrado también hay asistencias con sueldo), Fulbright y Opportunity Funds, que cubre solo los gastos de postular, no la matrícula."],["Qué hacer ahora","Suscribite a @EducationUSAArgentina en YouTube, mirá «Cómo postular a maestrías en los EE.UU.» y «Opportunity Funds 2027», y pedí una asesoría gratis en un centro o online."]];
 const ck=(id,b,s)=>`<label class="ck${cs[id]?" on":""}"><input type="checkbox" data-ck="${id}"${cs[id]?" checked":""}><span><b>${esc(b)}</b>${s?`<small>${esc(s)}</small>`:""}</span></label>`;
 window.renderCam=function(){
-  document.getElementById("cmMust").innerHTML=MUST.map(([i,b,s])=>ck(i,b,s)).join("");
+  document.getElementById("cmMust").innerHTML=MUST.map(([i,b,s])=>ck(i,b,s.replace("7,08",window.PM_AVGA||"7,08"))).join("");
   document.getElementById("cmPaths").innerHTML=PATHS.map(p=>`<article class="path" style="background:${p.c}"><span class="tg">${p.t}</span><h3>${p.h}</h3><ol>${p.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></article>`).join("");
   document.getElementById("cmRoad").innerHTML=ROAD.map(([m,it])=>`<h4>${m}</h4>`+it.map(([i,b])=>ck(i,b)).join("")).join("");
   document.getElementById("cmEusa").innerHTML=EUSA.map(([a,b])=>`<div><b>${a}</b><span>${esc(b)}</span></div>`).join("");document.getElementById("cmLater").innerHTML=LATER.map(([a,b])=>`<div><b>${a}</b><span>${esc(b)}</span></div>`).join("");camDash();
