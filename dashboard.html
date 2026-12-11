@@ -703,7 +703,7 @@ details.box[open] summary{margin-bottom:10px}
    </div>
 
    <div class="view" id="v-oport" hidden style="display:grid;gap:18px">
-    <div><h1>Oportunidades</h1><p class="lead">Más de 280 becas, intercambios, concursos, cursos, posgrados, pasantías y voluntariados, en todos los idiomas. Los trabajos están en su propia pestaña. Marcá cada una como <b>Ya apliqué</b>, <b>En proceso</b>, <b>Está cerrada</b> o <b>Fijarme después</b>; las cerradas salen de las listas y quedan en su pestaña. <b>Para vos</b> junta lo que podés pedir ya o en 2027 con tu perfil de hoy. Revisado el 10/12/2026; todas las mañanas te llega lo nuevo en un chat aparte.</p></div>
+    <div><h1>Oportunidades</h1><p class="lead">Más de 280 becas, intercambios, concursos, cursos, posgrados, pasantías y voluntariados, en todos los idiomas. Los trabajos están en su propia pestaña. Marcá cada una como <b>Ya apliqué</b>, <b>En proceso</b>, <b>Está cerrada</b>, <b>Fijarme después</b> o <b>Para el año que viene</b>; las cerradas y las del año que viene salen de las listas y quedan en su pestaña. <b>Para vos</b> junta lo que podés pedir ya o en 2027 con tu perfil de hoy. Revisado el 10/12/2026; todas las mañanas te llega lo nuevo en un chat aparte.</p></div>
     <div class="opbar"><input id="opQ" type="search" placeholder="Buscar: animación, Japón, gratis…" aria-label="Buscar oportunidades"><button class="drop" id="opMode">Modo match</button><span class="drop" id="opSaved" style="background:var(--pink);color:#121212"></span></div>
     <div class="tabs2" id="opCats" role="group" aria-label="Categorías"></div>
     <div class="opf" id="opF">
@@ -1461,6 +1461,7 @@ render();resetForm();renderTasks();renderComp();setView(VIEWS.includes(location.
 .apb[aria-pressed="true"][data-k="ap"]{background:#cdebcf;border-color:#8cc490;color:#24452a;font-weight:600}
 .apb[aria-pressed="true"][data-k="pr"]{background:#fde7b0;border-color:#e8c25e;color:#5a4410;font-weight:600}
 .apb[aria-pressed="true"][data-k="ce"]{background:#e3dfea;border-color:#b9b1c9;color:#4a435a;font-weight:600}
+.apb[aria-pressed="true"][data-k="ny"]{background:#fbd3e6;border-color:#e486b8;color:#6b2347;font-weight:600}
 .apb[aria-pressed="true"][data-k="fd"]{background:#ddd8fb;border-color:#9b92e6;color:#352a7a;font-weight:600}
 .op.st-ap{border-color:#8cc490}.op.st-pr{border-color:#e8c25e}.op.st-fd{border-color:#9b92e6}.op.st-ce{opacity:.7}
 .op.sv{box-shadow:0 6px 20px rgba(120,90,170,.07)}
@@ -2001,14 +2002,15 @@ document.addEventListener("change",e=>{const t=e.target;if(!t||!t.dataset)return
   else if(t.dataset.rtu){rtS[t.dataset.rtu]=Object.assign(rtS[t.dataset.rtu]||{},{u:t.value});rtSave();}});
 const TN={beca:"Beca",intercambio:"Intercambio",concurso:"Concurso",curso:"Curso con cupo",diplo:"Diplomatura",async:"Asincrónico con certificado",posgrado:"Posgrado",trabajo:"Trabajo remoto",volunt:"Voluntariado o pasantía",lider:"Liderazgo juvenil"};
 const TC={beca:"var(--pink)",intercambio:"var(--blue)",concurso:"var(--yellow)",curso:"var(--green)",diplo:"var(--blue)",async:"var(--green)",posgrado:"var(--pink)",trabajo:"var(--yellow)",volunt:"var(--blue)",lider:"var(--green)"};
-const CATS=[["top","🏆 Top 30"],["para","⭐ Para vos"],["reto","🎯 Reto 50 certificados"],["prox","📅 Próximas"],["all","Todas"],["m_ap","✅ Ya apliqué"],["m_pr","⏳ En proceso"],["m_fd","🔖 Fijarme después"],["lider","Liderazgo juvenil"],["verif","⚠️ A verificar"],["beca","Becas"],["intercambio","Intercambio"],["concurso","Concursos"],["curso","Cursos con cupo"],["diplo","Diplomaturas"],["async","Asincrónicos con certificado"],["posgrado","Posgrado"],["volunt","Voluntariado y pasantías"],["m_ce","🔒 Cerradas"]];
+const CATS=[["top","🏆 Top 30"],["para","⭐ Para vos"],["reto","🎯 Reto 50 certificados"],["prox","📅 Próximas"],["all","Todas"],["m_ap","✅ Ya apliqué"],["m_pr","⏳ En proceso"],["m_fd","🔖 Fijarme después"],["lider","Liderazgo juvenil"],["verif","⚠️ A verificar"],["beca","Becas"],["intercambio","Intercambio"],["concurso","Concursos"],["curso","Cursos con cupo"],["diplo","Diplomaturas"],["async","Asincrónicos con certificado"],["posgrado","Posgrado"],["volunt","Voluntariado y pasantías"],["m_ny","📆 Para el año que viene"],["m_ce","🔒 Cerradas"]];
 const ST2=["Me interesa","Preparando","Postulé","Quedé 🎉","No quedé"];
 const IG=["rauenciencia","beca_lab","ana.cosmica","becasinternacionales","concora_mx","globaleducamas","becaslatinos","easy.becas","grupoismc","juanespinal18","lonabecas","mardebecas","becas_hn","flavs.edison","quierobecas"];
 const WEB=[["Becas para Migajear","https://rauenciencia.com"],["Kipu Becas (nota)","https://peru21.pe/noticias/kipubecas/"],["becas.com","https://www.becas.com"],["Santander Open Academy","https://www.santanderopenacademy.com"],["Catálogo Erasmus Mundus","https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en"],["Cancillería · becas","https://www.cancilleria.gob.ar/es/iniciativas/cooperacion-argentina/becas"],["Opportunities for Youth","https://opportunitiesforyouth.org"],["ScholarshipSet · Argentina","https://www.scholarshipset.com/scholarships-for/argentina/abroad/1"],["Graphic Competitions","https://graphiccompetitions.com"]];
-const AP=[["ap","✅ Ya apliqué"],["pr","⏳ En proceso"],["ce","🔒 Está cerrada"],["fd","🔖 Fijarme después"]];
+const AP=[["ap","✅ Ya apliqué"],["pr","⏳ En proceso"],["ce","🔒 Está cerrada"],["fd","🔖 Fijarme después"],["ny","📆 Para el año que viene"]];
 let os=Object.assign({sv:{},dx:{},st:{}},load(OK,{}));
 if(!os.ap){os.ap={};Object.keys(os.sv||{}).forEach(k=>{const v=(os.st||{})[k]||"";os.ap[k]=/Postul|Qued/.test(v)?"ap":v==="Preparando"?"pr":"fd";});Object.keys(os.dx||{}).forEach(k=>{os.ap[k]="ce";});}
 function syncO(){os.sv={};os.dx={};for(const k in os.ap){if(os.ap[k]==="ce")os.dx[k]=1;else os.sv[k]=1;}}
+try{if(!localStorage.getItem(OK+"-ny1")){["botin"].forEach(k=>{if(!os.ap[k])os.ap[k]="ny";});localStorage.setItem(OK+"-ny1","1");store(OK,os);}}catch(e){}
 syncO();const saveO=()=>{syncO();store(OK,os);};
 let cat="top",q="",match=false;
 const closed=o=>!!o.c&&new Date(o.c+"T23:59:00")<new Date();
@@ -2071,7 +2073,7 @@ function prepHTML(){const L=id=>OPS.find(o=>o.id===id);const lk=o=>`<a href="${o
   const fu=OPS.filter(fut),np=fu.filter(o=>o.t!=="posgrado"),pg=fu.filter(o=>o.t==="posgrado");
   h+=`<section><h3>E · Para más adelante</h3><p class="lead2">Hoy no podés postularte porque te falta un requisito concreto. No aparecen en las otras pestañas.</p>`+np.map(o=>`<div class="prow"><div><b>${esc(o.n)}</b><small>${esc(o.o)}</small></div><div><b>Te falta:</b> ${esc(futMsg(o))}</div><a href="${o.l}" target="_blank" rel="noopener">Fuente ↗</a></div>`).join("")+`<details><summary>Posgrados para 2029–2030 (${pg.length}): te falta el título de grado</summary><ul>${pg.map(o=>`<li>${lk(o)}: ${esc(o.ct||"")}</li>`).join("")}</ul></details></section></div>`;
   return h;}
-function pick(k){return OPS.filter(o=>{if(k==="reto")return o.t==="async"&&!os.dx[o.id];if(o.t==="trabajo")return false;if(k.startsWith("m_"))return os.ap[o.id]===k.slice(2);if(os.dx[o.id])return false;const m=meta(o);if(k==="all"||k==="top")return true;if(k==="sv")return !!os.sv[o.id];if(k==="para")return m.score>=68&&!closed(o);if(k==="prox")return m.est!=="Abierta";if(k==="verif")return m.conf==="C";return o.t===k;});}
+function pick(k){return OPS.filter(o=>{if(k==="reto")return o.t==="async"&&!os.dx[o.id];if(o.t==="trabajo")return false;if(k.startsWith("m_"))return os.ap[o.id]===k.slice(2);if(os.ap[o.id]==="ny")return false;if(os.dx[o.id])return false;const m=meta(o);if(k==="all"||k==="top")return true;if(k==="sv")return !!os.sv[o.id];if(k==="para")return m.score>=68&&!closed(o);if(k==="prox")return m.est!=="Abierta";if(k==="verif")return m.conf==="C";return o.t===k;});}
 function sorted(a){if(F.ord==="fin"){const pf=o=>/Financiada|Remunerada/.test(meta(o).fin)?1:0;return a.slice().sort((x,y)=>pf(y)-pf(x)||meta(y).score-meta(x).score);}if(cat==="top"||F.ord==="score")return a.slice().sort((x,y)=>meta(y).score-meta(x).score);const key=o=>closed(o)?3e15:o.c?new Date(o.c).getTime():2e15;return a.slice().sort((x,y)=>key(x)-key(y)||meta(y).score-meta(x).score);}
 const stars=f=>"★".repeat(f)+"☆".repeat(3-f);
 function gcal(o){const d=new Date(o.c+"T12:00:00"),e=new Date(d);e.setDate(e.getDate()+1);const f=x=>x.getFullYear()+String(x.getMonth()+1).padStart(2,"0")+String(x.getDate()).padStart(2,"0");return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Cierra: "+o.n)+"&dates="+f(d)+"/"+f(e)+"&details="+encodeURIComponent(o.l);}
